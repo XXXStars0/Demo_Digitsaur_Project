@@ -1,0 +1,98 @@
+
+header {
+    background-color: darkgreen; 
+    color: whitesmoke; 
+    padding: 10px 20px; 
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    position: fixed; 
+    width: 100%; 
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+h1 {
+    margin: 0; 
+}
+
+
+body {
+    background-image: url('../img/background.png');
+    background-repeat: repeat;
+}
+
+.account-container {
+    width: 300px;
+    margin: 0 auto;
+    margin-top: 100px;
+    padding: 20px;
+    border: 1px solid green;
+    background-color: darkseagreen;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+  
+
+.account-container form {
+    margin-top: 10px;
+}
+
+.account-container label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.account-container input[type="text"],
+.account-container input[type="password"] {
+    width: 50%;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+.account-container button {
+    background-color: green;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.account-container button:hover {
+    background-color: darkgreen;
+}
+
+.widget{
+    width: 600px;
+    margin: 0 auto;
+    margin-top: 100px;
+    padding: 20px;
+    border: 1px solid green;
+    background-color: whitesmoke;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.widget button {
+    background-color: green;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.widget button:hover {
+    background-color: darkgreen;
+}
+
+progress {
+    color: green;
+}
+
+progress::-webkit-progress-bar {
+    background-color: green;
+}

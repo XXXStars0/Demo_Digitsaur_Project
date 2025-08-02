@@ -1,0 +1,70 @@
+ <h1>Welcome to Dashboard, {{username}}!</h1>
+
+<div class="widget"
+    id="app" 
+     data-id={{dinosaur._id}}
+     data-nickname={{dinosaur.nickname}}
+     data-hunger={{dinosaur.hunger}}
+     data-clean={{dinosaur.cleanliness}}
+     data-effort={{ dinosaur.effort }}>
+{{#if dinosaur}}
+
+<img src={{dinosaur.speciesPic}} alt="{{dinosaur.digitsaur}}">
+  <p>Nickname:<span id="nickname">{{dinosaur.nickname}}</span></p>
+      <button @click="showEditForm = true">Edit Nickname</button>
+   <div>
+    <div v-if="showEditForm">
+      <form @submit.prevent="updateNickname">
+        <label for="newNickname">New Nickname:</label>
+        <input type="text" id="newNickname" v-model="dinosaur.nickname" placeholder="Enter a nickname for your dinosaur">
+        <button type="submit">Update Nickname</button>
+      </form>
+    </div>
+  </div>
+
+  <br>
+  Species: {{dinosaur.digitsaur}}<br>
+  Evolution Stage: {{dinosaur.evolutionStage}}<br>
+  Birthday: {{birthday}}<br>
+  Age:{{dinosaur.age}}<br>
+  <p>Weight: <span id="dinoweight">{{ dinosaur.weight }}</span></p><br>
+  Hunger: <progress id="hunger-progress" :value="dinosaur.hunger" max="100"></progress><br>
+  Cleanliness: <progress id="cleanliness-progress" :value="dinosaur.cleanliness" max="100"></progress><br>
+  Effort: <progress id="effort-progress" :value="dinosaur.effort" max="100"></progress><br>
+  <br>
+
+
+
+
+  {{#if isDead}}
+      <p>Your Digitsaur Died. Try Again!</p>
+  {{else}}
+      <button id="feed-button" @click="feedDinosaur">Feed Digitsaur</button>
+      <button id="clean-button" @click="cleanDinosaur">Clean Digitsaur</button>
+      <button id="train-button" @click="trainDinosaur">Train Digitsaur</button>
+      <button id="evo-button" @click="evolveDinosaur">Evolve Dinosaur</button>
+  {{/if}}
+  
+  <br>
+  <br>
+  <form action="/release" method="post" @submit.prevent="confirmRelease">
+    <button type="submit">Release Digitsaur</button>
+ </form>
+
+{{else}}
+  <img src="/img/fruitofwish.png" alt="fruitofwish">
+  <p>{{message}}</p>
+  
+  <form action="/adopt" method="POST">
+    <label for="nickname">Dinosaur Nickname:</label>
+        <input type="text" id="nickname" name="nickname" placeholder="Enter a nickname for your dinosaur">
+  <button type="submit" class="button-link">Adopt a Digitsaur</button>
+  </form>
+{{/if}}
+</div>
+
+<form action="/logout" method="POST">
+        <button type="submit">Logout</button>
+</form>
+
+<script  type="module" src="/scripts/dashboard.mjs"></script>
